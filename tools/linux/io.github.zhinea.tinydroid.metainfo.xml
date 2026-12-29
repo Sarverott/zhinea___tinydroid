@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.zhinea.tinydroid</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary=https://polyformproject.org/licenses/noncommercial/1.0.0</project_license>
+  <name>Tinydroid</name>
+  <summary>Try and develop Android apps</summary>
+  <developer id="io.github.zhinea"><name>The Tinydroid Authors</name></developer>
+  <description>
+    <p>Tinydroid runs Android 11 apps in one process, without a virtual machine. Its screen is a page in your browser that only this computer can open.</p>
+    <p>It is experimental. There is no camera, no Bluetooth and nothing from Google Play, and a computer runs one device. It is free for noncommercial use.</p>
+  </description>
+  <launchable type="desktop-id">io.github.zhinea.tinydroid.desktop</launchable>
+  <url type="homepage">https://github.com/zhinea/tinydroid</url>
+  <url type="bugtracker">https://github.com/zhinea/tinydroid/issues</url>
+  <url type="help">https://github.com/zhinea/tinydroid/blob/main/docs/usage.md</url>
+  <content_rating type="oars-1.1"/>
+</component>
