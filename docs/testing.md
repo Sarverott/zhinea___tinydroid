@@ -23,6 +23,8 @@ A program in `target/quick` and an image in `image/`, as [building.md](building.
     sudo apt install ffmpeg openssl python3-pil fonts-noto-cjk fonts-noto-color-emoji
     tools/dev/fdroid.sh         # seven apps from F-Droid that the tests open, 42 MB
 
+Instead of `python3-pil`, [uv](https://docs.astral.sh/uv) can bring what the Python scripts need, in fixed versions: `uv run tests/lives.py app.apk`.
+
 Tests with web pages also need Chromium or Chrome. The fonts are for the tests of Korean letters and of emoji: letters that the image lacks come from the computer, and other fonts put them together differently.
 
 A computer has one device ([usage.md](usage.md#one-device-per-computer)), and that holds for tests too. They run one after the other. In a development build, a device that a script starts waits until no other one runs, so two scripts at the same time take turns instead of failing. In a container they need the `/dev/full` of the computer (`docker run -v /dev/full:/dev/full`).

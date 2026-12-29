@@ -57,6 +57,8 @@ Whoever works on the code should check once that this still compiles.
 
 (On Ubuntu, `python3 -m venv` needs the package `python3-venv`.)
 
+With [uv](https://docs.astral.sh/uv), the second and the third line are one: `uv run --group windows cargo zigbuild --profile quick -p tinydroid --target x86_64-pc-windows-gnu`. The versions are in `pyproject.toml` then; they are the same.
+
 The flags for this target are in `.cargo/config.toml`. `RUSTFLAGS` in the environment would replace them, and the program would break at its first exception.
 
 To try it under Wine (`sudo apt install wine64 wine xvfb`):

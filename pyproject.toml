@@ -1,0 +1,16 @@
+# What the Python scripts of this repository and the build for Windows need, with fixed versions, for https://docs.astral.sh/uv: "uv sync --all-groups" fetches it into .venv.
+# Nobody has to use it: docs/building.md and docs/testing.md say how to do without. No package is made out of this.
+[project]
+name = "tinydroid-tools"
+version = "0"
+requires-python = ">=3.12"
+
+[dependency-groups]
+# tests/lives.py, tools/gl/ppm2.py, host/win/icon.py and tools/dev/x.py, which is the only one that needs xlib
+scripts = ["pillow==13.0.0", "python-xlib==0.33"]
+# the same versions as in tools/dev/zig.txt, which the workflows use: whoever changes one changes both
+windows = ["cargo-zigbuild==0.25.1", "ziglang==0.17.1"]
+
+[tool.uv]
+package = false
+default-groups = ["scripts"]

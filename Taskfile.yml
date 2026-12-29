@@ -14,6 +14,9 @@ tasks:
     desc: Fetch Google's build tools and the system image. Asks for the licence of the Android SDK
     interactive: true
     cmd: tools/dev/setup.sh {{.CLI_ARGS}}
+  python:
+    desc: Fetch what the Python scripts and the build for Windows need into .venv (needs uv)
+    cmd: uv sync --locked --all-groups
   java:
     desc: Build the system services and the home screen, after a change in java/ or apps/home/
     cmd: tools/dev/java.sh
