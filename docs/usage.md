@@ -40,6 +40,14 @@ Everything lies in the folder of the program. `image` is Android, `storage` has 
 
 You need x86-64 and glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36). A program that you have built yourself also needs a glibc that is not older than on the computer where it was built.
 
+There is also a Flatpak in the [Releases](https://github.com/zhinea/tinydroid/releases), which brings its own glibc:
+
+    flatpak install ./tinydroid-v<version>-x86_64.flatpak
+    flatpak run io.github.zhinea.tinydroid                      # the same as its icon: the screen opens in the browser, and apps may use the network
+    flatpak run io.github.zhinea.tinydroid --serve 8080 --adb   # or with options
+
+Its data lies in `~/.var/app/io.github.zhinea.tinydroid/data/tinydroid`. It sees no files of yours but those that you drop on the page, and no Chrome, so web pages in apps open in the browser outside. It does not update itself: install the newer file.
+
 There is no window on Linux. The screen is a page that only this computer can open:
 
     ./tinydroid --serve 8080                          # the screen is at http://localhost:8080
