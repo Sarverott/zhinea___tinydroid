@@ -25,7 +25,7 @@ jobs:
           [ "$GITHUB_REF_TYPE" != tag ] || [ "$GITHUB_REF_NAME" = "$tag" ] || { echo "The tag has to be the version in host/Cargo.toml, $tag."; exit 1; }
           ! gh release view "$tag" > /dev/null 2>&1 || { echo "There is a release $tag already."; exit 1; }
           echo "tag=$tag" >> "$GITHUB_OUTPUT"; echo "TAG=$tag" >> "$GITHUB_ENV"
-      - run: sudo apt-get update -q && sudo apt-get install -yq clang lld openjdk-17-jdk-headless e2fsprogs zip
+      - run: sudo apt-get update -q && sudo apt-get install -yq clang lld openjdk-17-jdk-headless e2fsprogs zip squashfs-tools
       - run: rustup target add x86_64-pc-windows-gnu && pip install --quiet --require-hashes -r tools/dev/zig.txt
       - run: bash tools/dev/setup.sh -y
       # the key for the statistics (docs/privacy.md); a fork has none, and its packages neither say nor send anything

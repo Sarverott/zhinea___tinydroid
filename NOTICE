@@ -154,6 +154,19 @@ The program is the file tinydroid (Linux), the file whose name begins with tinyd
     Licence: [Apache-2.0] with the [LLVM-exception]; older parts [MIT]
 
 
+1.4  Only in the AppImage
+-------------------------
+
+  The runtime of the AppImage project, https://github.com/AppImage/type2-runtime, release 20251108.
+  It is a program of its own at the beginning of the file, which shows Tinydroid behind it as a
+  folder. Its source code, and what it is built with, are at that address.
+      Copyright (c) 2004-23 probonopd
+    Licence: [MIT]
+    In it are musl (MIT), squashfuse (BSD 2-Clause), Zstandard (BSD 3-Clause), zlib (zlib), and
+    libfuse 3.15.0, https://github.com/libfuse/libfuse, under the GNU Lesser General Public License
+    2.1, whose text is in the AppImage in usr/share/licenses.
+
+
 ====================================================================================================
 Part 2  Parts of the source code of Tinydroid that follow the work of others
 ====================================================================================================

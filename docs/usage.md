@@ -52,6 +52,14 @@ Files that you drop on the page go to the Download folder of the device, APKs ar
 
 Apps have no network unless you say `--net`.
 
+### AppImage
+
+`tinydroid-v<version>-x86_64.AppImage` is the same in one file that needs no unpacking. Make it executable (`chmod +x`, or in the properties of the file) and start it: the screen opens in the browser, and apps may use the network. It runs until you close its terminal or press Ctrl+C; started without a terminal, it runs until you end the process. With options it is the program from above:
+
+    ./tinydroid-v<version>-x86_64.AppImage --serve 8080 --adb
+
+The data lies in `~/.local/share/tinydroid`, so it stays when you replace the file by a newer one. Where the system has no FUSE, put `--appimage-extract-and-run` before the other options.
+
 ## Browser
 
 The same runtime also exists as WebAssembly. It interprets all code, so it is much slower, and it has no network. [building.md](building.md#webassembly) says how to put the page together.
