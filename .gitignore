@@ -1,4 +1,5 @@
 target/
+/lang/*.txt
 /core/sqlite/sqlite3.c
 /core/sqlite/.get-*/
 image

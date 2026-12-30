@@ -2,7 +2,7 @@
 # lang.py: do the texts in the code and the languages in lang/ belong together? It needs Python and nothing else.
 # Wrong is: a translation that no code asks for (any more), a text that stands there twice, places such as {0} that are not the same on both sides or in the call, and a text that the code
 # puts together instead of naming it. A text without a translation is wrong in the languages that have to be complete; the others show it in English, so there it is only counted.
-import os, re, sys
+import json, os, re, sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 COMPLETE = ['id']
 wrong = []
@@ -44,21 +44,18 @@ for top in ['java/tinydroid', 'apps/home/src', 'core/src', 'host/src']:
                 if n != len(places(t)) and not (n == 0 and re.search(r'fill\($', s[:m.start()])): wrong.append(f'{line}: {n} for the places of {t!r}')
 
 for f in sorted(os.listdir('lang')):
-    name, at, there, rule = f[:-4], 'lang/' + f, {}, '1'
-    l = open(at, encoding='utf-8').read().split('\n')
-    i = 0
-    while i < len(l):
-        if not l[i] or l[i].startswith('#'): i += 1; continue
-        j = i
-        while j < len(l) and l[j] and not l[j].startswith('#'): j += 1
-        if j - i != 2: wrong.append(f'{at}:{i + 1}: {j - i} lines, not a text and its translation')
-        else:
-            en, t = l[i:j]
-            if en in there: wrong.append(f'{at}:{i + 1}: there already in line {there[en][0]}: {en!r}')
-            there[en] = i + 1, t
-            if en != en.strip() or t != t.strip(): wrong.append(f'{at}:{i + 1}: a blank at the beginning or the end')
-            if en == 'plurals': rule = t
-        i = j
+    # (the text files are those of upstream: tools/lang.py)
+    if not f.endswith('.json'): continue
+    name, at, there, rule = f[:-5], 'lang/' + f, {}, '1'
+    try: l = json.load(open(at, encoding='utf-8'), object_pairs_hook=list)
+    except ValueError as e: wrong.append(f'{at}: {e}'); continue
+    if not isinstance(l, list) or not all(isinstance(p, tuple) and isinstance(p[1], str) for p in l): wrong.append(f'{at}: not an object with nothing but texts in it'); continue
+    # (one pair in each line, below the bracket)
+    for i, (en, t) in enumerate(l, 2):
+        if en in there: wrong.append(f'{at}:{i}: there already in line {there[en][0]}: {en!r}')
+        there[en] = i, t
+        if en != en.strip() or t != t.strip() or not t: wrong.append(f'{at}:{i}: empty, or a blank at the beginning or the end')
+        if en == 'plurals': rule = t
     for en, (i, t) in there.items():
         if en == 'plurals': continue
         if en not in texts: wrong.append(f'{at}:{i}: nobody asks for {en!r}'); continue
