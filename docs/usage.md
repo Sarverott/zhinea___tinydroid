@@ -72,6 +72,15 @@ With `--serve`, apps have no network unless you say `--net`.
 
 The data lies in `~/.local/share/tinydroid`, so it stays when you replace the file by a newer one. Where the system has no FUSE, put `--appimage-extract-and-run` before the other options.
 
+### In a container
+
+`tools/container/compose.yaml` runs the unpacked package with Docker Compose, without rights that it does not need. Two things are different from other programs:
+
+- It needs the `/dev/full` of the computer, by which it sees whether [another one runs](#one-device-per-computer). There is one device per computer with containers as well.
+- It listens on `localhost` only, so it needs the network of the computer (`network_mode: host`). A published port reaches nobody.
+
+This has been tried with Docker 29.8 on Linux, not with Podman. On a Mac it is not a way: Docker and Podman start a computer of their own there, and Tinydroid can't see from inside whether one runs outside.
+
 ## Browser
 
 The same runtime also exists as WebAssembly. It interprets all code, so it is much slower, and it has no network. [building.md](building.md#webassembly) says how to put the page together.
