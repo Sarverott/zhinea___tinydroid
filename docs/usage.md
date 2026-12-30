@@ -44,6 +44,14 @@ Versions after 0.11.5 have a window: run `./tinydroid`, and it opens with the ho
 
 The window speaks X11 by itself and needs no toolkit. On a desktop with Wayland it runs through Xwayland, which nearly all of them have. Sound goes through ALSA, which PipeWire and PulseAudio answer as well. The button for files and the question before an app opens your browser need `zenity` or `kdialog`. Input methods for Chinese, Japanese and Korean do not work in it yet; they do in the page.
 
+There is also a Flatpak in the [Releases](https://github.com/zhinea/tinydroid/releases), which brings its own glibc:
+
+    flatpak install ./tinydroid-v<version>-x86_64.flatpak
+    flatpak run io.github.zhinea.tinydroid                      # the same as its icon: the screen opens in the browser, and apps may use the network
+    flatpak run io.github.zhinea.tinydroid --serve 8080 --adb   # or with options
+
+Its data lies in `~/.var/app/io.github.zhinea.tinydroid/data/tinydroid`. It sees no files of yours but those that you drop on the page, and no Chrome, so web pages in apps open in the browser outside. It does not update itself: install the newer file.
+
 On a computer without a display, with 0.11.5 and older versions, or if you prefer it, the screen is a page that only this computer can open:
 
     ./tinydroid --serve 8080                          # the screen is at http://localhost:8080

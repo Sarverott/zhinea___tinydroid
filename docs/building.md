@@ -97,6 +97,8 @@ Behind the address of the page, `?level=2` puts every message into its log, and 
 
 The first two need `tools/dev/java.sh` before. They build the program without the test switches, start a development build once to make the index of all classes, and pack the program with the image, `LICENSE` and `NOTICE`. Beside the package they put `openjdk-classes-src.tar.gz`, the source code of the classes in the image that come from OpenJDK (`tools/licences.sh`). The GPL wants it offered at the same place, so it has to go wherever the package goes. `appimage.sh` makes one file out of the package for Linux (`tools/linux/` has what starts it) and needs `mksquashfs`. A program from these scripts also has the Java part in it, so that it can repair the `image/` of another version when somebody updates by copying only the program (`host/src/own.rs`).
 
+`tools/flatpak.sh tinydroid-linux-x86_64.tar.xz tinydroid-x86_64.flatpak` makes a Flatpak out of the package for Linux (`tools/linux/` has what starts it). It needs `flatpak` and `librsvg2-common`. It is not for [Flathub](https://docs.flathub.org/docs/for-app-authors/requirements), which wants programs like this one from their authors, built from the source code, with a manifest that no AI has written or helped with.
+
 Before you give a package to others, read the next section, [NOTICE](../NOTICE) and the [license](../LICENSE), which does not allow business use.
 
 ## The system image
