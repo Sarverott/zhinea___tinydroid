@@ -1,0 +1,40 @@
+// Only the parts of Bulma that the pages use, in the colors of the banner
+@use "bulma/sass/utilities" with (
+  $primary: #2747ff,
+  $link: #2747ff,
+  $family-primary: "system-ui, sans-serif"
+);
+@use "bulma/sass/themes";
+@use "bulma/sass/base";
+@use "bulma/sass/elements/button";
+@use "bulma/sass/elements/content";
+@use "bulma/sass/elements/table";
+@use "bulma/sass/components/menu";
+@use "bulma/sass/components/message";
+@use "bulma/sass/components/navbar";
+@use "bulma/sass/grid/columns";
+@use "bulma/sass/layout/container";
+@use "bulma/sass/layout/footer";
+@use "bulma/sass/layout/section";
+@use "bulma/sass/helpers/typography";
+@use "bulma/sass/helpers/visibility";
+
+.contents {
+  position: sticky;
+  top: 1.5rem;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+}
+article.content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.preview {
+  padding: 0.6rem 1.5rem;
+  background: #15120e;
+  color: #fff7ea;
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}

@@ -1,0 +1,30 @@
+# The pages of the website. Each one is a Markdown file of this repository: it is loaded from raw.githubusercontent.com while the website is built, and gets the frame that is described here.
+# To add a page, add it here. Nothing else has to change, and no text stands in two places.
+source:
+  repository: zhinea/tinydroid
+  # a branch, a tag or a commit. (The workflow sets both, to build exactly what was pushed: SOURCE_REPOSITORY, SOURCE_REF)
+  ref: main
+
+title: Tinydroid
+description: Tinydroid runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.
+
+buttons:
+  - { text: Download, link: "https://github.com/zhinea/tinydroid/releases/latest" }
+  - { text: Source code, link: "https://github.com/zhinea/tinydroid" }
+
+footer: >-
+  Tinydroid is free for personal and other noncommercial use. Business use needs a paid license. It is not affiliated with any token, coin or crypto community.
+  Android is a trademark of Google LLC. Tinydroid is an independent project and has no connection with Google.
+
+# path: the address below that of the website, empty for the front page. group: under which word the page stands in the menu; without one it is not in there
+pages:
+  - { path: "", file: README.md, title: Tinydroid }
+  - { path: usage, file: docs/usage.md, title: Usage, group: Using it }
+  - { path: apps, file: docs/apps.md, title: Apps that have been tried, group: Using it }
+  - { path: privacy, file: docs/privacy.md, title: Privacy, group: Using it }
+  - { path: contributing, file: CONTRIBUTING.md, title: Contributing, group: Working on it }
+  - { path: building, file: docs/building.md, title: Building, group: Working on it }
+  - { path: architecture, file: docs/architecture.md, title: How it works, group: Working on it }
+  - { path: testing, file: docs/testing.md, title: Testing, group: Working on it }
+  - { path: roadmap, file: docs/roadmap.md, title: Roadmap, group: Working on it }
+  - { path: security, file: SECURITY.md, title: Security, group: Working on it }

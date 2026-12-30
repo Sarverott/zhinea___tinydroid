@@ -1,0 +1,51 @@
+---
+import mascot from "../../../assets/mascot.svg?url";
+import social from "../../../assets/social.png?url";
+import SiteMenu from "../components/SiteMenu.vue";
+import { type Page, setup } from "../lib/setup";
+import "../styles.scss";
+
+interface Props {
+  page: Page;
+}
+const { page } = Astro.props;
+const root = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const at = (p: Page) => (p.path ? `${root}${p.path}/` : root);
+const names = [...new Set(setup.pages.flatMap((p) => p.group ?? []))];
+const groups = names.map((name) => ({
+  name,
+  pages: setup.pages.filter((p) => p.group === name).map((p) => ({ title: p.title, link: at(p), here: p.path === page.path })),
+}));
+const repository = `https://github.com/${setup.source.repository}`;
+// a fork publishes a preview, and says so
+const by = import.meta.env.PUBLIC_REPOSITORY;
+const preview = by && by !== setup.source.repository ? by : null;
+const title = page.path ? `${page.title} - ${setup.title}` : `${setup.title}: Android apps in 50 MB of RAM`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={setup.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={setup.description} />
+    <meta property="og:image" content={new URL(social, Astro.site)} />
+    <link rel="canonical" href={new URL(at(page), Astro.site)} />
+    {preview && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href={mascot} />
+    <noscript><style is:inline>@media (max-width: 1023px) { .navbar .navbar-menu { display: block } .navbar .navbar-burger { display: none } }</style></noscript>
+  </head>
+  <body>
+    {preview && <p class="preview">This is a preview from the fork {preview}. It is not the website of Tinydroid. <a href={repository}>The project itself</a></p>}
+    <SiteMenu client:load home={root} title={setup.title} {mascot} {groups} {repository} />
+    <slot />
+    <footer class="footer">
+      <div class="container content is-small">
+        <p>{setup.footer}</p>
+        <p><a href={`${repository}/blob/main/${page.file}`}>This page on GitHub</a> · <a href={`${repository}/blob/main/LICENSE`}>License</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

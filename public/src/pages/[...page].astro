@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import PageContents from "../components/PageContents.vue";
+import Frame from "../layouts/Frame.astro";
+import { ready } from "../lib/html";
+import { setup } from "../lib/setup";
+
+export async function getStaticPaths() {
+  return (await getCollection("pages")).map((entry) => ({ params: { page: entry.data.path || undefined }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const root = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const pictures = import.meta.glob<string>("../../../assets/*.svg", { query: "?url", import: "default", eager: true });
+const html = ready(entry.rendered?.html ?? "", {
+  file: entry.data.file,
+  pages: new Map(setup.pages.map((p) => [p.file, p.path ? `${root}${p.path}/` : root])),
+  pictures: new Map(Object.entries(pictures).map(([file, url]) => [file.replace("../../../", ""), url])),
+  repository: `https://github.com/${setup.source.repository}`,
+});
+const headings = ((entry.rendered?.metadata?.headings ?? []) as { depth: number; slug: string; text: string }[]).filter((h) => h.depth === 2);
+const front = !entry.data.path;
+---
+<Frame page={entry.data}>
+  <main class="section">
+    <div class="container">
+      {front && <div class="buttons is-centered">{setup.buttons.map((b, i) => <a class:list={["button", "is-medium", i === 0 && "is-primary"]} href={b.link}>{b.text}</a>)}</div>}
+      <div class="columns is-variable is-8">
+        <article class="column content" set:html={html} />
+        {!front && headings.length > 2 && <div class="column is-one-quarter is-hidden-touch"><PageContents client:visible {headings} /></div>}
+      </div>
+    </div>
+  </main>
+</Frame>
