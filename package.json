@@ -1,0 +1,11 @@
+{
+  "name": "tinydroid-tools",
+  "private": true,
+  "description": "Task, which runs the commands in Taskfile.yml, with a fixed version. Nobody has to use it, see docs/building.md",
+  "devDependencies": {
+    "@go-task/cli": "3.55.0"
+  },
+  "trustedDependencies": [
+    "@go-task/cli"
+  ]
+}

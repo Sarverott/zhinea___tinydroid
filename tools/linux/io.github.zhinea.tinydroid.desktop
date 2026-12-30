@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Tinydroid
+Comment=Try and develop Android apps
+Exec=tinydroid
+Icon=io.github.zhinea.tinydroid
+Terminal=false
+Categories=Development;Emulator;
+Keywords=Android;APK;adb;

@@ -44,6 +44,14 @@ Versions after 0.11.5 have a window: run `./tinydroid`, and it opens with the ho
 
 The window speaks X11 by itself and needs no toolkit. On a desktop with Wayland it runs through Xwayland, which nearly all of them have. Sound goes through ALSA, which PipeWire and PulseAudio answer as well. The button for files and the question before an app opens your browser need `zenity` or `kdialog`. Input methods for Chinese, Japanese and Korean do not work in it yet; they do in the page.
 
+There is also a Flatpak in the [Releases](https://github.com/zhinea/tinydroid/releases), which brings its own glibc:
+
+    flatpak install ./tinydroid-v<version>-x86_64.flatpak
+    flatpak run io.github.zhinea.tinydroid                      # the same as its icon: the window opens
+    flatpak run io.github.zhinea.tinydroid --serve 8080 --adb   # or with options
+
+Its data lies in `~/.var/app/io.github.zhinea.tinydroid/data/tinydroid`. It sees no files of yours and no Chrome, so web pages in apps open in the browser outside. Files come in through the page of `--serve`. It does not update itself: install the newer file.
+
 On a computer without a display, with 0.11.5 and older versions, or if you prefer it, the screen is a page that only this computer can open:
 
     ./tinydroid --serve 8080                          # the screen is at http://localhost:8080
@@ -55,6 +63,23 @@ On a computer without a display, with 0.11.5 and older versions, or if you prefe
 Files that you drop on the page go to the Download folder of the device, APKs are installed. What you copy into `storage/data/app` is installed as well. `storage` is made next to the program, or at the top of the source tree if the program was started from `target`.
 
 With `--serve`, apps have no network unless you say `--net`.
+
+### AppImage
+
+`tinydroid-v<version>-x86_64.AppImage` is the same in one file that needs no unpacking. Make it executable (`chmod +x`, or in the properties of the file) and start it: the window opens. With options it is the program from above:
+
+    ./tinydroid-v<version>-x86_64.AppImage --serve 8080 --adb
+
+The data lies in `~/.local/share/tinydroid`, so it stays when you replace the file by a newer one. Where the system has no FUSE, put `--appimage-extract-and-run` before the other options.
+
+### In a container
+
+`tools/container/compose.yaml` runs the unpacked package with Docker Compose, without rights that it does not need. Two things are different from other programs:
+
+- It needs the `/dev/full` of the computer, by which it sees whether [another one runs](#one-device-per-computer). There is one device per computer with containers as well.
+- It listens on `localhost` only, so it needs the network of the computer (`network_mode: host`). A published port reaches nobody.
+
+This has been tried with Docker 29.8 on Linux, not with Podman. On a Mac it is not a way: Docker and Podman start a computer of their own there, and Tinydroid can't see from inside whether one runs outside.
 
 ## Browser
 
@@ -134,7 +159,7 @@ The port is open to this computer only, and it does not ask for a key. The shell
 
 ## Language
 
-Tinydroid speaks the language of the computer if it knows it, and otherwise English. So far it knows English, Indonesian and Simplified Chinese; [another language is one text file](../CONTRIBUTING.md#translating). "Language and region" in Settings changes it at once, for Tinydroid and for the apps. The words of Android itself, such as Copy and Paste, are there in 80 languages. The log, the console and `--help` are always in English.
+Tinydroid speaks the language of the computer if it knows it, and otherwise English. So far it knows English, Indonesian, Polish and Simplified Chinese; [another language is one JSON file](../CONTRIBUTING.md#translating). "Language and region" in Settings changes it at once, for Tinydroid and for the apps. The words of Android itself, such as Copy and Paste, are there in 80 languages. The log, the console and `--help` are always in English.
 
 ## Frame rate
 

@@ -1,0 +1,5 @@
+# What upstream said about the website is true: hundreds of packages, and nobody can read them all. So: only what the lock file names, by checksum (--frozen-lockfile in the workflow),
+# nothing that is younger than a week, because bad versions are mostly found within days, and no package may run a script when it is installed (trustedDependencies in package.json).
+[install]
+exact = true
+minimumReleaseAge = 604800

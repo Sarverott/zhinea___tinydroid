@@ -1,0 +1,23 @@
+# The website, for https://taskfile.dev. It works in this folder, and with "website:" before each name also from the top, if there is a Taskfile there.
+version: "3"
+
+tasks:
+  install:
+    desc: Fetch what the website is built with (needs bun)
+    cmd: bun install --frozen-lockfile
+  dev:
+    desc: Show the website on this computer, and again after each change
+    deps: [install]
+    cmd: bun run dev
+  build:
+    desc: Build the website into public/dist
+    deps: [install]
+    cmd: bun run build
+  check:
+    desc: Look at the code of the website with Biome, and run its tests
+    deps: [install]
+    cmd: bun run check
+  format:
+    desc: Put the code of the website into shape with Biome
+    deps: [install]
+    cmd: bun run format

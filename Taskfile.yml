@@ -1,0 +1,43 @@
+# The names of the Makefile for https://taskfile.dev, and what only this fork has. "task" lists them, "task --list --json" does so for programs.
+# The commands themselves stand in the Makefile, which comes from upstream, so that they are not written twice.
+version: '3'
+
+includes:
+  website: { taskfile: ./public, dir: ./public, optional: true }
+
+tasks:
+  default:
+    silent: true
+    cmd: task --list
+  setup:
+    desc: Fetch Google's build tools and the system image. Asks for the licence of the Android SDK
+    interactive: true
+    cmd: make setup A={{.CLI_ARGS | shellQuote}}
+  java:
+    desc: Build the system services and the home screen, after a change in java/ or apps/home/
+    cmd: make java A={{.CLI_ARGS | shellQuote}}
+  build:
+    desc: Build the program, after a change in core/ or host/
+    cmd: make build A={{.CLI_ARGS | shellQuote}}
+  run:
+    desc: Build and start it, with the screen at http://localhost:8080. More options go behind "--"
+    interactive: true
+    cmd: make run A={{.CLI_ARGS | shellQuote}}
+  test:
+    desc: 'All tests that are quick enough, or only some of them: task test -- suite adb'
+    cmd: make test A={{.CLI_ARGS | shellQuote}}
+  unit:
+    desc: The tests in core/ and host/, which need no system image. A name behind "--" picks some
+    cmd: make unit A={{.CLI_ARGS | shellQuote}}
+  lang:
+    desc: Do the texts and their translations belong together? "-- -v" lists what is missing
+    cmd: make lang A={{.CLI_ARGS | shellQuote}}
+  compiles:
+    desc: 'What has to compile, too: the browser, Windows and the package'
+    cmd: make compiles A={{.CLI_ARGS | shellQuote}}
+  python:
+    desc: Fetch what the Python scripts and the build for Windows need into .venv (needs uv)
+    cmd: uv sync --locked --all-groups
+  lang:upstream:
+    desc: Take the translations of upstream over into our JSON files
+    cmd: python3 tools/lang.py {{.CLI_ARGS}}

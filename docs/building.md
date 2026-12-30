@@ -4,7 +4,7 @@ Tinydroid is developed on Linux, x86-64 (Ubuntu 24.04 and Debian 13). On Windows
 
 ## From nothing to the home screen
 
-    sudo apt install clang lld openjdk-17-jdk zip unzip curl python3 e2fsprogs ca-certificates
+    sudo apt install clang lld cmake openjdk-17-jdk zip unzip curl python3 e2fsprogs ca-certificates
     curl --proto '=https' -sSf https://sh.rustup.rs | sh        # Rust, see https://rustup.rs
 
     git clone https://github.com/zhinea/tinydroid
@@ -41,6 +41,15 @@ The `Makefile` has short names for these commands and those of [testing.md](test
 
 The profile `quick` is for work: a few per cent slower than a release, and much faster to build.
 
+## Short names for the commands
+
+`make help` lists short names for the commands on this page and in [testing.md](testing.md). `Taskfile.yml` calls the same ones and adds those of this fork, for [Task](https://taskfile.dev). Whoever does not have Task gets it with [bun](https://bun.sh), in a fixed version and only in this folder:
+
+    bun install --frozen-lockfile
+    bunx task --list
+
+Nothing needs it: each name only stands for a command that you can run yourself.
+
 ## With and without test switches
 
 The cargo feature `trace` is on by default. It contains what only tests need: `--raw`, `--trace`, `--dex` and `--stats`, the checks of the heap, and several of the environment variables that [testing.md](testing.md) describes. The packages are built without it:
@@ -58,6 +67,8 @@ Whoever works on the code should check once that this still compiles.
     cargo zigbuild --profile quick -p tinydroid --target x86_64-pc-windows-gnu
 
 (On Ubuntu, `python3 -m venv` needs the package `python3-venv`.)
+
+With [uv](https://docs.astral.sh/uv), the second and the third line are one: `uv run --group windows cargo zigbuild --profile quick -p tinydroid --target x86_64-pc-windows-gnu`. The versions are in `pyproject.toml` then; they are the same.
 
 The flags for this target are in `.cargo/config.toml`. `RUSTFLAGS` in the environment would replace them, and the program would break at its first exception.
 
@@ -82,8 +93,11 @@ Behind the address of the page, `?level=2` puts every message into its log, and 
 
     tools/dist.sh image tinydroid-linux-x86_64.tar.xz
     tools/dist-win.sh image tinydroid-windows-x86_64.zip
+    tools/appimage.sh tinydroid-linux-x86_64.tar.xz tinydroid-x86_64.AppImage
 
-Both need `tools/dev/java.sh` before. They build the program without the test switches, start a development build once to make the index of all classes, and pack the program with the image, `LICENSE` and `NOTICE`. Beside the package they put `openjdk-classes-src.tar.gz`, the source code of the classes in the image that come from OpenJDK (`tools/licences.sh`). The GPL wants it offered at the same place, so it has to go wherever the package goes. A program from these scripts also has the Java part in it, so that it can repair the `image/` of another version when somebody updates by copying only the program (`host/src/own.rs`).
+The first two need `tools/dev/java.sh` before. They build the program without the test switches, start a development build once to make the index of all classes, and pack the program with the image, `LICENSE` and `NOTICE`. Beside the package they put `openjdk-classes-src.tar.gz`, the source code of the classes in the image that come from OpenJDK (`tools/licences.sh`). The GPL wants it offered at the same place, so it has to go wherever the package goes. `appimage.sh` makes one file out of the package for Linux (`tools/linux/` has what starts it) and needs `mksquashfs`. A program from these scripts also has the Java part in it, so that it can repair the `image/` of another version when somebody updates by copying only the program (`host/src/own.rs`).
+
+`tools/flatpak.sh tinydroid-linux-x86_64.tar.xz tinydroid-x86_64.flatpak` makes a Flatpak out of the package for Linux (`tools/linux/` has what starts it). It needs `flatpak` and `librsvg2-common`. It is not for [Flathub](https://docs.flathub.org/docs/for-app-authors/requirements), which wants programs like this one from their authors, built from the source code, with a manifest that no AI has written or helped with.
 
 Before you give a package to others, read the next section, [NOTICE](../NOTICE) and the [license](../LICENSE), which does not allow business use.
 

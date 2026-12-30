@@ -1,0 +1,18 @@
+# The unpacked package for Linux in a container, with as few rights as it needs: TINYDROID=/path/to/tinydroid-linux-x86_64 docker compose -f tools/container/compose.yaml up
+# Then open http://localhost:8080. Start the package once outside before, because it writes its version into its image, and it can't do that here.
+services:
+  tinydroid:
+    image: debian:13-slim
+    init: true
+    # it listens on localhost only, so a port that is published (ports:) reaches nobody
+    network_mode: host
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - "${TINYDROID:?the folder of the unpacked package}:/tinydroid:ro"
+      # by this file it sees whether another one runs on this computer. Without it, it does not start
+      - "/dev/full:/dev/full"
+      - "data:/data"
+    command: /tinydroid/tinydroid --data /data --no-adb --serve 8080
+volumes: { data: }
