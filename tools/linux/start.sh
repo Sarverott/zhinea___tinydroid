@@ -1,8 +1,9 @@
 #!/bin/bash
 # start.sh [options]: starts Tinydroid out of a package that nobody can write to (AppImage, Flatpak), so the data lies in the home folder of the user. With options it is the program that
-# docs/usage.md describes. Without any, from an icon for example, it opens the screen in the browser, and apps may use the network, as in the window on Windows.
+# docs/usage.md describes. Without any, from an icon for example, it opens its window. Where there is no display for one, the screen is a page in the browser, and apps may use the network there as well.
 here=$(dirname "$(readlink -f "$0")"); data=${XDG_DATA_HOME:-$HOME/.local/share}/tinydroid; mkdir -p "$data"
 [ $# = 0 ] || exec "$here/tinydroid" --data "$data" "$@"
+[ -z "$DISPLAY" ] || exec "$here/tinydroid" --data "$data"
 port=8080
 # is it Tinydroid that answers there, and not something else?
 answers() { { exec 3<>/dev/tcp/127.0.0.1/$port && printf 'GET / HTTP/1.1\r\nHost: localhost:%s\r\nConnection: close\r\n\r\n' $port >&3 && timeout 2 head -c 400 <&3 | grep -aq '<title>Tinydroid<'; } 2> /dev/null; }

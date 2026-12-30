@@ -47,10 +47,10 @@ The window speaks X11 by itself and needs no toolkit. On a desktop with Wayland 
 There is also a Flatpak in the [Releases](https://github.com/zhinea/tinydroid/releases), which brings its own glibc:
 
     flatpak install ./tinydroid-v<version>-x86_64.flatpak
-    flatpak run io.github.zhinea.tinydroid                      # the same as its icon: the screen opens in the browser, and apps may use the network
+    flatpak run io.github.zhinea.tinydroid                      # the same as its icon: the window opens
     flatpak run io.github.zhinea.tinydroid --serve 8080 --adb   # or with options
 
-Its data lies in `~/.var/app/io.github.zhinea.tinydroid/data/tinydroid`. It sees no files of yours but those that you drop on the page, and no Chrome, so web pages in apps open in the browser outside. It does not update itself: install the newer file.
+Its data lies in `~/.var/app/io.github.zhinea.tinydroid/data/tinydroid`. It sees no files of yours and no Chrome, so web pages in apps open in the browser outside. Files come in through the page of `--serve`. It does not update itself: install the newer file.
 
 On a computer without a display, with 0.11.5 and older versions, or if you prefer it, the screen is a page that only this computer can open:
 
@@ -66,7 +66,7 @@ With `--serve`, apps have no network unless you say `--net`.
 
 ### AppImage
 
-`tinydroid-v<version>-x86_64.AppImage` is the same in one file that needs no unpacking. Make it executable (`chmod +x`, or in the properties of the file) and start it: the screen opens in the browser, and apps may use the network. It runs until you close its terminal or press Ctrl+C; started without a terminal, it runs until you end the process. With options it is the program from above:
+`tinydroid-v<version>-x86_64.AppImage` is the same in one file that needs no unpacking. Make it executable (`chmod +x`, or in the properties of the file) and start it: the window opens. With options it is the program from above:
 
     ./tinydroid-v<version>-x86_64.AppImage --serve 8080 --adb
 

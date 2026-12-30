@@ -9,7 +9,7 @@ bash tools/linux/unpack.sh "$T" "$F/tinydroid"
 mkdir -p "$F/bin"; ln -s ../tinydroid/start "$F/bin/tinydroid"
 install -Dm 644 -t "$F/share/applications" tools/linux/$N.desktop; install -Dm 644 -t "$F/share/metainfo" tools/linux/$N.metainfo.xml
 install -Dm 644 assets/mascot.svg "$F/share/icons/hicolor/scalable/apps/$N.svg"; install -Dm 644 -t "$F/share/licenses/$N" LICENSE NOTICE
-# network: the browser outside shows the screen, adb connects, and apps have it if somebody allows it. dri: the graphics card for games. No files of the user: they come in through the page
-flatpak build-finish "$W/app" --command=tinydroid --share=network --device=dri
+# x11 and ipc: the window. pulseaudio: sound. network: adb connects, apps have it, and the browser outside can show the screen. dri: the graphics card for games. No files of the user: they come in through the page
+flatpak build-finish "$W/app" --command=tinydroid --socket=x11 --share=ipc --socket=pulseaudio --share=network --device=dri
 flatpak build-export --arch=x86_64 "$W/repo" "$W/app" stable > /dev/null
 flatpak build-bundle --arch=x86_64 --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo "$W/repo" "$O" $N stable; ls -la "$O"
