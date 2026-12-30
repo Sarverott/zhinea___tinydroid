@@ -2,111 +2,53 @@
   <img src="assets/banner.svg" alt="Tinydroid: an entire Android emulator in 50 MB of RAM" width="100%">
 </p>
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-free%20for%20personal%20use-2747FF" alt="License: free for personal use"></a>
-  <img src="https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20Linux%20%C2%B7%20browser-2747FF" alt="Runs on Windows, Linux and in the browser">
-  <img src="https://img.shields.io/badge/Android-11%20(API%2030)-2747FF" alt="Android 11, API 30">
-</p>
+# Tinydroid, the fork of RedScope Technologies
 
-> [!WARNING]
-> Tinydroid is not affiliated with any token, coin or crypto community. If anyone uses the name Tinydroid for one, it is not us. That includes the token on Solana.
+This is a fork of [zhinea/tinydroid](https://github.com/zhinea/tinydroid), which runs Android 11 apps in one process, without a virtual machine. What it can do, how to get it and what it needs is in the [README of the project](https://github.com/zhinea/tinydroid#readme). If you only want to use Tinydroid, take it from there.
 
-**The same app on the same Android™ 11: 2,962 MB of RAM in Android Studio's emulator, 6 MB in Tinydroid.**
+Here we keep what we find useful and the project does not want, or not yet. What fits both goes to the project first.
 
-Tinydroid runs Android apps without running a phone. There is no emulated computer, no kernel to boot and nothing to switch on in the BIOS. Start it, drag an APK into the window, and use the app.
+## What is different here
 
-So it is not an emulator. It is a compatibility layer, like [Wine](https://www.winehq.org), but for Android apps.
-
-| [Markor](https://f-droid.org/packages/net.gsantner.markor/) open on Android 11 | Android Studio's emulator | Tinydroid |
+| Here | What the project said | What we made of it |
 |---|---|---|
-| Memory | 2,962 MB | 6 MB |
-| On the disk | 3.2 GB | 120 MB |
-| Virtualization | needed to be fast | not needed |
+| Translations as JSON in `lang/` | [Text files stay the only source](https://github.com/zhinea/tinydroid/pull/100) | One source is right, so here it is JSON alone. `python3 tools/lang.py` loads the text files of the project and writes ours |
+| `sqlite3.c` is not in the repository | not asked before | CMake fetches it from [sqlite.org](https://sqlite.org) and compares the checksum. In the repository it was 60 % of all lines |
+| A website from the Markdown files, in `public/` | [Several hundred packages that nobody can check](https://github.com/zhinea/tinydroid/pull/92) | True. No package may run anything when it is installed, none is younger than a week, and the job that builds has no keys. The project makes [a website of its own](https://github.com/zhinea/tinydroid/pull/146), and that one is the official one |
+| Read the Docs, and a check for broken links | [One more service to look after](https://github.com/zhinea/tinydroid/pull/90) | The check needs no service and runs with every change. The rest only waits, nothing is published there |
+| `AGENTS.md`, and a `Taskfile.yml` | [A Makefile fits better](https://github.com/zhinea/tinydroid/pull/109), most people have `make` | True for the commands, so the Taskfile only calls the Makefile |
+| Tools in fixed versions, with uv and bun | [It built on the Taskfile](https://github.com/zhinea/tinydroid/pull/126) | Optional here, too. The build does not need them |
+| AppImage and Flatpak | [Too early without a window on Linux](https://github.com/zhinea/tinydroid/pull/103), and the AppImage contains libfuse (LGPL) | The window is there now, and both open it. The LGPL is allowed here for that one part, and its text comes with it |
+| Docker Compose | not asked before | [How, and what does not work](docs/usage.md#in-a-container) |
 
-An app that somebody is using takes more than one that waits: 25 MB on average over 84 open-source apps, Android included. [How this was measured](docs/usage.md#measurements)
+What the project [does not accept](CONTRIBUTING.md#what-is-not-accepted) is not accepted here either. One device per computer, no automation of released apps, nothing that pretends to be Google.
 
-It is experimental. Most of the open-source apps we tried work, some do not: see [what works](#what-works).
+## Building
 
-**Tinydroid must not be used for botting, mass account creation, cheating or any other kind of abuse.** That is why it runs [one device per computer](#one-device-per-computer), and no setting changes that.
+As in [docs/building.md](docs/building.md). In addition it needs `cmake`, and the network once, for SQLite.
 
-## Get it
+`main` follows the project, `development` has our changes. To take over what is new:
 
-Tinydroid is free for personal use and for developers who work alone, also for apps that they sell. Companies need a [paid license](#license).
-
-**Windows** (64-bit, Windows 10 1803 or newer): download the ZIP from [Releases](https://github.com/zhinea/tinydroid/releases), unpack it, run `tinydroid-v<version>.exe` and drag an APK into the window. The program is not signed, so Windows may warn that the publisher is unknown, and Windows Defender may flag the download. [Why, and how to check](docs/usage.md#a-virus-warning).
-
-**Linux** (x86-64): unpack the `.tar.xz` from the same place or [build it](docs/building.md), then
-
-    ./tinydroid --serve 8080 --net
-
-and open http://localhost:8080. Versions after 0.11.5 also have a window: run `./tinydroid` and drag an APK into it. [More about it](docs/usage.md#linux)
-
-**Browser**: the same runtime as WebAssembly, slower, without a JIT. See [building.md](docs/building.md).
-
-Once a day the packages report how well Tinydroid ran, which apps crashed, and what kind of computer it runs on. The home screen says so before anything is sent. [What is sent, and how to turn it off](docs/privacy.md)
-
-## For app developers
-
-    adb connect localhost:5555
-    adb install app-debug.apk
-    adb logcat
-
-Android Studio, Gradle, Flutter and React Native find the device like any other. On Linux, start it with `--adb` for that. `logcat`, `am instrument`, `run-as`, `forward` and `reverse` work, and your app reaches the computer as `10.0.2.2`, as in the official emulator. Only a debugger (JDWP) is missing so far. [More about adb](docs/usage.md#developing-with-adb)
-
-## How it fits into 50 MB
-
-Emulators run a whole phone: a kernel, its drivers, some hundred processes. Tinydroid leaves the phone away and keeps what apps see of it.
-
-- **One process.** The framework of AOSP 11 runs on an own virtual machine for DEX code with a JIT, next to the app.
-- **ARM64 libraries** are translated to x86-64 while they run. There is no guest kernel: their system calls are answered by Tinydroid.
-- **System services**, windows, text, OpenGL ES and video decoders are written anew in Rust and Java, and take memory only when an app uses them.
-- **Memory that nobody touches** is packed after a moment and unpacked when it is needed again.
-
-The details are in [an architecture document](docs/architecture.md).
-
-## One device per computer
-
-Tinydroid is made for trying and developing apps, so it cannot be used to run a farm of phones. This is part of the source code, not a setting:
-
-- A computer runs one Tinydroid. Starting it again shows the window that is already open.
-- `adb` and scripts can tap, type and read the views only in apps that you are developing (debuggable ones).
-- It has no replacement for Google's services, no root, and says honestly that it is Tinydroid. Apps that insist on a certified phone will not run.
-
-## What works
-
-Apps made with Android's own views, Jetpack Compose, Flutter, React Native, web pages inside, or C and C++. OpenGL ES 3, video in H.264 and H.265, sound, files, the clipboard, split APKs, and the network.
-
-368 free apps from F-Droid were tried with it: 169 do what they are for, 179 start but mostly want an account, a server or a second device before they show more, and 20 do not work. [The list](docs/apps.md)
-
-Not there: camera, Bluetooth, Google Play and everything that needs it, 32-bit libraries. Heavy 3D games stutter without a graphics card. Web pages inside apps need Chrome or Chromium on the computer. [All limitations](docs/usage.md#limitations)
-
-## Contributing
-
-An app that does not work is the most useful report there is: its name, where to get it, and the log. [CONTRIBUTING.md](CONTRIBUTING.md) says how to build, test and send a change. Tinydroid speaks English, Indonesian and Simplified Chinese so far, and [another language is one text file](CONTRIBUTING.md#translating). [Documentation](docs/)
-
-## Support
-
-If you want to support the development of Tinydroid, you can do that through [GitHub Sponsors](https://github.com/sponsors/zhinea).
-
-A report about an app that fails, or a repair, helps just as much.
+    git fetch https://github.com/zhinea/tinydroid main && git merge FETCH_HEAD
+    git rm --cached --ignore-unmatch 'lang/*.txt' core/sqlite/sqlite3.c    # if git asks about them
+    python3 tools/lang.py
 
 ## License
 
-Tinydroid is under the [PolyForm Noncommercial License 1.0.0](LICENSE), with one more permission for developers who work alone.
+There are two, and the stricter one decides.
 
-**Free:**
+- **What we write is under the [Apache License 2.0](LICENSES/Apache-2.0.txt)**, all of it: here, and what we send to the project. These are the commits in this repository that are ours and not from the project.
+- **Tinydroid itself is under the [PolyForm Noncommercial License 1.0.0](LICENSE)**, and it belongs to the Tinydroid Authors. As long as any of their code is in here, the whole can only be used as that license allows. Our part does not change that.
 
-- Personal and other noncommercial use.
-- Individual developers who work alone may use Tinydroid to develop and test their own apps, also if those apps cost money or earn some. The license itself does not say this, so it is given here and in [NOTICE](NOTICE) in addition.
-- Charities, schools, universities, public research and the other organizations that the [license](LICENSE) names under "Noncommercial Organizations".
+We are not lawyers and do not know that license very well, so we asked. This is [what the maintainer answered](https://github.com/zhinea/tinydroid/issues/71), in short:
 
-**A paid license is needed** if
+- People and developers who work alone may use Tinydroid free of charge, also to make apps that they sell.
+- Charities, schools and public research do not have to pay.
+- A company needs a paid license, also if its app is free or it works on open source. So does whoever makes Tinydroid a part of another product.
+- Tinydroid is not open source, because its license does not allow every use. The source code can be read by everybody.
 
-- a company uses Tinydroid, whether the app that it works on is free or paid, or
-- Tinydroid becomes a part or a feature of another product.
+That is a summary. What counts is [LICENSE](LICENSE), [NOTICE](NOTICE) and the [README of the project](https://github.com/zhinea/tinydroid#license). Paid licenses come from the project, not from us: [fadla@biome.id](mailto:fadla@biome.id).
 
-For a paid license, or if you are not sure what holds for you, write to [fadla@biome.id](mailto:fadla@biome.id).
+What belongs to others, such as parts of Android, has licenses of its own, listed in [NOTICE](NOTICE).
 
-Android's system files and some libraries belong to others and have their own licenses, listed in [NOTICE](NOTICE).
-
-Android is a trademark of Google LLC. Tinydroid is an independent project and has no connection with Google.
+Android is a trademark of Google LLC. Neither Tinydroid nor this fork has a connection with Google.
