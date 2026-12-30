@@ -1,0 +1,4 @@
+# The same rules as in public/bunfig.toml. Only Task may run a script when it is installed, because that is how it fetches its program.
+[install]
+exact = true
+minimumReleaseAge = 604800

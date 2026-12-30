@@ -9,6 +9,9 @@
       },
     },
   },
+  "trustedDependencies": [
+    "@go-task/cli",
+  ],
   "packages": {
     "@go-task/cli": ["@go-task/cli@3.55.0", "", { "dependencies": { "jszip": "3.10.2", "proxy-agent": "8.0.2", "tar": "7.5.22" }, "hasInstallScript": true, "bin": { "task": "run-task.js" } }, "sha512-bUGhA05XTTmDj5PqULRMRaczyxS1Pq86B/lrLSVCPg/StMjEZjNIumMo0tNdsOO0E5YuOHoUHYKdZi1WalTFhw=="],
 

@@ -19,5 +19,6 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
     "sass-embedded": "2.3.0"
-  }
+  },
+  "trustedDependencies": []
 }
