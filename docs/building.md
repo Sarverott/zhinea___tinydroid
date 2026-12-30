@@ -43,7 +43,7 @@ The profile `quick` is for work: a few per cent slower than a release, and much 
 
 ## Short names for the commands
 
-`Taskfile.yml` has short names for the commands on this page and in [testing.md](testing.md), for [Task](https://taskfile.dev). Whoever does not have Task gets it with [bun](https://bun.sh), in a fixed version and only in this folder:
+`make help` lists short names for the commands on this page and in [testing.md](testing.md). `Taskfile.yml` calls the same ones and adds those of this fork, for [Task](https://taskfile.dev). Whoever does not have Task gets it with [bun](https://bun.sh), in a fixed version and only in this folder:
 
     bun install --frozen-lockfile
     bunx task --list
