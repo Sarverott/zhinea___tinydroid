@@ -41,6 +41,15 @@ The `Makefile` has short names for these commands and those of [testing.md](test
 
 The profile `quick` is for work: a few per cent slower than a release, and much faster to build.
 
+## Short names for the commands
+
+`Taskfile.yml` has short names for the commands on this page and in [testing.md](testing.md), for [Task](https://taskfile.dev). Whoever does not have Task gets it with [bun](https://bun.sh), in a fixed version and only in this folder:
+
+    bun install --frozen-lockfile
+    bunx task --list
+
+Nothing needs it: each name only stands for a command that you can run yourself.
+
 ## With and without test switches
 
 The cargo feature `trace` is on by default. It contains what only tests need: `--raw`, `--trace`, `--dex` and `--stats`, the checks of the heap, and several of the environment variables that [testing.md](testing.md) describes. The packages are built without it:
@@ -58,6 +67,8 @@ Whoever works on the code should check once that this still compiles.
     cargo zigbuild --profile quick -p tinydroid --target x86_64-pc-windows-gnu
 
 (On Ubuntu, `python3 -m venv` needs the package `python3-venv`.)
+
+With [uv](https://docs.astral.sh/uv), the second and the third line are one: `uv run --group windows cargo zigbuild --profile quick -p tinydroid --target x86_64-pc-windows-gnu`. The versions are in `pyproject.toml` then; they are the same.
 
 The flags for this target are in `.cargo/config.toml`. `RUSTFLAGS` in the environment would replace them, and the program would break at its first exception.
 

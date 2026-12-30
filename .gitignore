@@ -5,6 +5,7 @@ web/www/*.pack
 web/www/*.wasm
 web/www/packs.json
 __pycache__/
+node_modules/
 /image-win/
 /web/www/NOTICE*.txt
 /web/www/LICENSE.txt
