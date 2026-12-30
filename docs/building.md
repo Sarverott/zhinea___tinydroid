@@ -4,7 +4,7 @@ Tinydroid is developed on Linux, x86-64 (Ubuntu 24.04 and Debian 13). On Windows
 
 ## From nothing to the home screen
 
-    sudo apt install clang lld openjdk-17-jdk zip unzip curl python3 e2fsprogs ca-certificates
+    sudo apt install clang lld cmake openjdk-17-jdk zip unzip curl python3 e2fsprogs ca-certificates
     curl --proto '=https' -sSf https://sh.rustup.rs | sh        # Rust, see https://rustup.rs
 
     git clone https://github.com/zhinea/tinydroid

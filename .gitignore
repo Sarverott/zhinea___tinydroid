@@ -1,4 +1,6 @@
 target/
+/core/sqlite/sqlite3.c
+/core/sqlite/.get-*/
 image
 storage
 web/www/*.pack

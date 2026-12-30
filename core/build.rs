@@ -7,6 +7,9 @@ fn main() {
     l.sort();
     let l: String = l.iter().map(|p| format!("({:?}, include_str!({:?})), ", p.file_stem().unwrap(), p)).collect();
     std::fs::write(std::path::Path::new(&std::env::var_os("OUT_DIR").unwrap()).join("lang.rs"), format!("const FILES: &[(&str, &str)] = &[{l}];\n")).unwrap();
+    // SQLite comes from its authors, not out of this repository, and CMake compares the checksum: also of a file that is there already
+    let s = std::process::Command::new("cmake").args(["-P", "sqlite/get.cmake"]).status().expect("core/sqlite/get.cmake needs cmake");
+    assert!(s.success(), "SQLite is not there, see above");
     let mut b = cc::Build::new();
     b.file("sqlite/sqlite3.c").warnings(false);
     for (k, v) in [
